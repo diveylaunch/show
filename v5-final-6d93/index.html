@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Самолёт V5 (Asset-First) · Тест Three.js</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b32;--line:#25345a;--txt:#f2f5fc;--muted:#9fb0d4;--cyan:#67e8ff;--lime:#50ffbd;--amber:#ffce54}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+  h1{margin:0 0 8px;font-size:17px;font-weight:800;letter-spacing:-.2px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+  .tab.active{background:#1b315d;border-color:var(--cyan);color:var(--txt)}
+  main{max-width:720px;margin:0 auto;padding:14px 14px 48px}
+  .pane{display:none}.pane.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+  video{width:100%;max-height:76vh;display:block;border-radius:12px;background:#050811}
+  img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .b{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;background:#0f1930;border:1px solid var(--line);color:var(--cyan)}
+  .b.ok{color:var(--lime);border-color:rgba(80,255,189,.35)}
+  .b.warn{color:var(--amber);border-color:rgba(255,206,84,.35)}
+  h2{margin:0 0 10px;font-size:16px;font-weight:800}
+  h3{margin:14px 0 8px;font-size:14px;color:var(--cyan)}
+  p{margin:8px 0;color:var(--txt)}
+  .muted{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  ul{margin:8px 0;padding-left:18px}
+  li{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Самолёт V5 · Asset-First + Тест Three.js</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-t="v5">🎬 Самолёт V5</button>
+    <button class="tab" data-t="t3">⚡ Three.js</button>
+    <button class="tab" data-t="qa">🔍 V4 vs V5</button>
+    <button class="tab" data-t="notes">📘 Разбор + голос</button>
+  </div>
+</header>
+<main>
+  <section class="pane active" id="v5">
+    <div class="card">
+      <video src="plane_v5.mp4" controls playsinline preload="metadata" poster="overview_v5.jpg"></video>
+      <div class="badges">
+        <span class="b ok">67,7 с · 2032 кадра</span>
+        <span class="b ok">static 0,0%</span>
+        <span class="b ok">−14,0 LUFS / −1,4 dBTP</span>
+        <span class="b">blackdetect 0</span>
+        <span class="b">contrast 61,0</span>
+        <span class="b warn">11 МБ (мобильное превью)</span>
+      </div>
+      <p class="muted" style="margin-top:10px">Локальный мастер 1080×1920 выделен в Finder. Внутри: реальные 3D-модели A350, салона и кресел, кожа/металл PBR, грозовое небо, медная сетка, разрядники статики, Лёва со старым рыжим ДНК (4 позы) и финальная карточка @arzyutovphys про уроки физики.</p>
+    </div>
+    <div class="card">
+      <h2>Сравнение V3 vs V4 vs V5</h2>
+      <table>
+        <thead><tr><th>Метрика</th><th>V3 (старый)</th><th>V4 (примитивы)</th><th>V5 (Asset-First)</th></tr></thead>
+        <tbody>
+          <tr><td>Модели</td><td>Плоские</td><td>Кубы/цилиндры</td><td><b>A350, cabin, seat (.glb)</b></td></tr>
+          <tr><td>Материалы</td><td>Flat</td><td>Procedural</td><td><b>Poly Haven PBR + livery</b></td></tr>
+          <tr><td>Статичная камера</td><td>73,5%</td><td>0,0%</td><td><b>0,0%</b></td></tr>
+          <tr><td>Слабое движение</td><td>—</td><td>0,6%</td><td><b>8,6%</b></td></tr>
+          <tr><td>Контраст (std)</td><td>—</td><td>53,3</td><td><b>61,0</b></td></tr>
+          <tr><td>Склейки / ср. план</td><td>—</td><td>10 / 6,16 с</td><td><b>10 / 6,16 с</b></td></tr>
+          <tr><td>Громкость</td><td>−13,99 LUFS</td><td>−14,15 LUFS</td><td><b>−14,0 LUFS</b></td></tr>
+          <tr><td>Чёрные провалы</td><td>—</td><td>0</td><td><b>0</b></td></tr>
+          <tr><td>Финальный CTA</td><td>Таблицы</td><td>@arzyutovphys</td><td><b>@arzyutovphys · Уроки</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="pane" id="t3">
+    <div class="card">
+      <h2>Тест Three.js (5 с · метод из ролика LABS 8DVWyRjdcXA)</h2>
+      <video src="test_threejs.mp4" controls playsinline preload="metadata" poster="threejs_sheet.jpg"></video>
+      <div class="badges">
+        <span class="b ok">150 кадров за 8,3 с</span>
+        <span class="b">1,9 МБ</span>
+        <span class="b">A350_nologo.glb</span>
+      </div>
+      <p style="margin-top:10px"><b>Вывод:</b> Three.js отлично подходит как быстрый превиз камеры и масштаба перед тяжёлой сценой. Но по свету, bloom, материалам и объёму облаков для финального ролика побеждает <b>Blender 3.6 EEVEE</b>.</p>
+    </div>
+    <div class="card">
+      <h3>Контакт-лист теста Three.js</h3>
+      <img src="threejs_sheet.jpg" alt="Three.js A350 test">
+    </div>
+  </section>
+
+  <section class="pane" id="qa">
+    <div class="card">
+      <h2>V5 — Обзор всех сцен</h2>
+      <img src="overview_v5.jpg" alt="Overview V5">
+    </div>
+    <div class="card">
+      <h2>V5 — Крупные планы (модель, лицо, клетка Фарадея, сетка, разрядники)</h2>
+      <img src="hands_v5.jpg" alt="Closeups V5">
+    </div>
+    <div class="card">
+      <h2>V5 — Лупа 30 fps (вспышка молнии в кадре)</h2>
+      <img src="zoom_v5.jpg" alt="Zoom 30fps V5">
+    </div>
+    <div class="card">
+      <h2>Было: V4 (для сравнения)</h2>
+      <img src="overview_v4.jpg" alt="Overview V4">
+    </div>
+  </section>
+
+  <section class="pane" id="notes">
+    <div class="card">
+      <h2>Разбор видео 8DVWyRjdcXA (LABS, 23.12.2026)</h2>
+      <p class="muted">«OPUS 5.6 + Three.js = FILMES ULTRARREALISTAS» · 474 804 просмотров · разобрано по полным субтитрам pt-BR и описанию (видеопоток YouTube отдал HTTP 403).</p>
+      <ul>
+        <li><b>Главная правда:</b> «ультрареализм» в ролике держится на платном спонсорском <b>Higgsfield / Muse Video 2</b>. Без отдельного согласия платные генерации не включаем.</li>
+        <li><b>Что забрали бесплатно:</b> (1) быстрый превиз в Three.js; (2) числовой стиль вместо слов «медленно наезжай»; (3) раздельный атлас персонажа «голова / тело», чтобы лицо не плыло.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Статус нового голоса (OpenAI Sound / Codex)</h2>
+      <p>Прямой Codex (ChatGPT Plus) сейчас упёрся в недельный лимит. Сброс по ответу CLI: <b>27 декабря 2026 в 16:04</b>.</p>
+      <p class="muted">В V5 повторно использована уже готовая дорожка (0 ₽ новых трат), сведённая в −14,0 LUFS / −1,4 dBTP.</p>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
