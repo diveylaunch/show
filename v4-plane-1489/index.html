@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@arzyutovphys · Видео-фабрика V2</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface-2: #1a2130;
+    --border: rgba(255,255,255,0.09);
+    --text: #f3f6fc;
+    --muted: #98a6bd;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.14);
+    --gold: #fbbf24;
+    --gold-soft: rgba(251,191,36,0.16);
+    --ok: #34d399;
+    --bad: #f87171;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 92px;
+  }
+  header {
+    padding: 16px 16px 10px;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(52,211,153,0.14);
+    color: var(--ok);
+    white-space: nowrap;
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(11,14,20,0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+  .tabs-inner {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #06131f;
+  }
+  main {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 14px 14px 20px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .video-wrap {
+    background: #000;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  video {
+    display: block;
+    width: 100%;
+    max-height: 74vh;
+    background: #000;
+  }
+  .card h2 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  .old { color: var(--bad); }
+  .new { color: var(--ok); font-weight: 700; }
+  ul.clean {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: #d7e0f0;
+  }
+  ul.clean li { margin-bottom: 6px; }
+  .img-box img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .cap {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .idea-card.selected {
+    border-color: var(--accent);
+    background: #142032;
+  }
+  .idea-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .idea-head input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .idea-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 8px 30px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .tag.top {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+  .tag.reserve {
+    background: rgba(248,113,113,0.14);
+    color: #fca5a5;
+  }
+  .idea-meta {
+    margin-left: 30px;
+    font-size: 12.8px;
+    color: #cdd7ea;
+  }
+  .idea-meta p { margin: 5px 0; }
+  .lbl { color: var(--muted); font-weight: 600; }
+  .copy-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background: rgba(11,14,20,0.95);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: none;
+  }
+  .copy-bar.show { display: block; }
+  .copy-inner {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .copy-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #06131f;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+  .copy-btn:active { opacity: 0.85; }
+  .clear-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 12px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+  .role-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .role-row:last-child { border-bottom: none; }
+  .role-name { font-weight: 700; color: var(--accent); }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 76px;
+    transform: translateX(-50%);
+    background: var(--ok);
+    color: #042117;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>@arzyutovphys · Фабрика V2</h1>
+    <span class="badge">Мобильная сборка</span>
+  </div>
+  <p class="sub">Самолёт V4 от Astra (Blender 3D), сравнение с V3, 15 идей и новые правила.</p>
+</header>
+
+<nav class="tabs" aria-label="Разделы">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="video">🎬 Самолёт V4</button>
+    <button class="tab" data-tab="frames">🔍 Кадры (V3 vs V4)</button>
+    <button class="tab" data-tab="ideas">🔥 15 идей</button>
+    <button class="tab" data-tab="rules">📘 Правила V2</button>
+  </div>
+</nav>
+
+<main>
+  <section class="panel active" id="panel-video">
+    <div class="video-wrap">
+      <video src="plane_v4.mp4" controls playsinline preload="metadata" poster="overview_v4.jpg"></video>
+    </div>
+
+    <div class="card">
+      <h2>Было V3 vs Стало V4 (замеры 30 fps)</h2>
+      <table>
+        <thead>
+          <tr><th>Метрика</th><th>Старый V3</th><th>Новый V4 Astra</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Стоячая камера</td><td class="old">73.5%</td><td class="new">0.0%</td></tr>
+          <tr><td>Слабое движение</td><td class="old">94.2%</td><td class="new">0.6%</td></tr>
+          <tr><td>Склейки / план</td><td>6 / 9.67 с</td><td class="new">10 / 6.16 с</td></tr>
+          <tr><td>Контраст</td><td>46.2</td><td class="new">53.3</td></tr>
+          <tr><td>Насыщенность</td><td>46.7%</td><td class="new">63.4%</td></tr>
+          <tr><td>Провалы теней</td><td>0.26%</td><td class="new">0.09%</td></tr>
+          <tr><td>Чёрные кадры</td><td>0</td><td class="new">0</td></tr>
+          <tr><td>Громкость</td><td>−13.99 LUFS</td><td class="new">−14.15 LUFS</td></tr>
+        </tbody>
+      </table>
+      <p class="cap" style="margin-top:8px;">Видео сжато под 4G (H.264 1080×1920, 30 fps, 67.7 с).</p>
+    </div>
+
+    <div class="card">
+      <h2>4 мелкие правки на полировку (если нужно)</h2>
+      <ul class="clean">
+        <li>Красный плед пока с 4 волнистыми полосками — чуть «подушкообразный», можно сделать мягкие складки ткани.</li>
+        <li>В кадре «ПРОШЁЛ» жёлтая искра похожа на обычный смайл.</li>
+        <li>Волосы Лёвы тёмно-каштановые (в лифте V3 были рыжие) — можно вернуть единый рыжий.</li>
+        <li>В самом конце наушники перед грудью лежат слегка плоско.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-frames">
+    <div class="card img-box">
+      <h2>Стало: V4 Astra (16 кадров)</h2>
+      <p class="cap">Гроза, молния 30 000 А, X-Ray E = 0, медная 3D-сетка Boeing 787, 3D-разрядники, рассвет.</p>
+      <img src="overview_v4.jpg" alt="16 кадров V4 Astra" loading="lazy">
+    </div>
+    <div class="card img-box">
+      <h2>Крупные планы рук, лица и разрядников</h2>
+      <p class="cap">Руки чистые, симметричные, без вывернутых локтей; синий rim-свет на волосах и наушниках.</p>
+      <img src="hands_v4.jpg" alt="Крупные планы V4 Astra" loading="lazy">
+    </div>
+    <div class="card img-box">
+      <h2>Было: старый V3 (для сравнения)</h2>
+      <p class="cap">Плоские статичные слайды (73.5% стоячей камеры), квадратный плед, клоны в финале.</p>
+      <img src="overview_v3.jpg" alt="16 кадров старый V3" loading="lazy">
+    </div>
+  </section>
+
+  <section class="panel" id="panel-ideas">
+    <p class="hint">Отметь галочками 2–3 идеи — внизу появится кнопка «Скопировать выбранные», чтобы сразу вставить в чат.</p>
+    <div id="ideas-list"></div>
+  </section>
+
+  <section class="panel" id="panel-rules">
+    <div class="card">
+      <h2>Кто за что отвечает (новый конвейер V2)</h2>
+      <div class="role-row"><div class="role-name">Оркестратор</div><div>Массовый ресёрч, фильтрация идей, факт-чек физики, техспеки, 30 fps и визуальный QA.</div></div>
+      <div class="role-row"><div class="role-name">Claude Opus / Sonnet</div><div>Только жёсткие мемные идеи и Visual-First сценарии. Видео не собирает и не рендерит.</div></div>
+      <div class="role-row"><div class="role-name">GPT-6.3 Astra</div><div>Только 3D+2D графика в Blender EEVEE, анимация камеры, свет, частицы, монтаж.</div></div>
+      <div class="role-row"><div class="role-name">Озвучка</div><div>На паузе до утверждения картинки ролика, чтобы не тратить лишние генерации.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Главные правила вирусных TikTok/Shorts</h2>
+      <ul class="clean">
+        <li><b>Первые 1.5–2 с:</b> сразу опасность, парадокс или X-Ray шок. Никаких «привет / а вы знали / давайте разберёмся».</li>
+        <li><b>Бан бытовой скуки:</b> никаких каш, молока, утюгов и холодильников. Ставки не ниже «падающий лифт» и «молния в самолёт».</li>
+        <li><b>Ритм 3D:</b> стоячая камера ≤ 15%, смена плана/акцента каждые 2–3.5 с, живой bloom, X-Ray разрезы.</li>
+        <li><b>Стоп-лист штампов:</b> без «1000 IQ», HP-шкал, «вышел из чата», «да не, норм», «Гениальный план ✓», мата и PDF.</li>
+        <li><b>Длина и финал:</b> 35–55 с под досмотр, CTA ≤ 3 с на уроки физики и @arzyutovphys.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>7-вопросный фильтр идеи (нужно ≥ 6 «ДА»)</h2>
+      <ul class="clean">
+        <li>Ставка понятна с первого кадра без звука?</li>
+        <li>Есть 3D-шок, X-Ray разрез или разрушение для Astra?</li>
+        <li>Ответ ломает интуицию 80% зрителей?</li>
+        <li>План меняется каждые 2–3 с без слайдов?</li>
+        <li>Есть реальный закон/формула ЕГЭ или ОГЭ?</li>
+        <li>Захочется переслать другу в личку?</li>
+        <li>Не звучит как реклама репетитора от нейросети?</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div class="copy-bar" id="copy-bar">
+  <div class="copy-inner">
+    <button class="copy-btn" id="copy-btn">Скопировать выбранные</button>
+    <button class="clear-btn" id="clear-btn">Сброс</button>
+  </div>
+</div>
+<div class="toast" id="toast">Скопировано!</div>
+
+<script>
+const IDEAS = [
+  { id: 1, top: true, score: "7/7", model: "Opus 5.6", title: "«~12 секунд до отключки: скафандр больше не держит»", hook: "Микро-метеорит пробивает перчатку, из дырки хлещет шлейф льда, тикает таймер.", twist: "«В GTA нажал бы респавн, но в вакууме кислород сам уходит из крови обратно в лёгкие».", phys: "pV = νRT, падение давления, кипение при низком p.", shot: "Астронавт у шлюза, шлейф кристаллов льда, лимб Земли, volumetric bloom." },
+  { id: 2, top: true, score: "7/7", model: "Opus 5.6", title: "«Птица сидит на 110 кВ и жива. А ты под ней — уже нет»", hook: "Птица спокойно сидит на проводе, камера падает вниз к человеку на мокрой земле.", twist: "«Между лапками почти ноль вольт, а под упавшим проводом шагает разность потенциалов».", phys: "I = U/R, шаговое напряжение U_шаг = Iρd / (2πr(r+d)).", shot: "Опора ЛЭП в тумане, дождь, дуга в землю, расходящиеся кольца потенциала." },
+  { id: 3, top: true, score: "7/7", model: "Opus 5.6", title: "«Пуля летит 900 м/с, а ты бегаешь 8: в GTA это не работает»", hook: "Камера несётся от ствола к бегущему герою, пуля обгоняет его, звук приходит позже.", twist: "«Ты убегаешь не от пули, а от своей реакции — а это уже 0,25 с форы».", phys: "x = x₀ + vₓt, E_k = mv²/2, скорость звука 340 м/с.", shot: "Slow-mo пуля с вихревым следом, трассеры, мокрый переулок, motion blur." },
+  { id: 10, top: true, score: "7/7", model: "Sonnet 5.6", title: "«Прыгнул с МКС — и не упал»", hook: "POV у люка станции, внизу огромная Земля, герой отталкивается вниз.", twist: "«Космонавты не летают в пустоте — они падают вечно и промахиваются мимо Земли».", phys: "v₁ = √(GM/R) ≈ 7,9 км/с, a_цс = v²/R.", shot: "МКС в разрезе, светящаяся орбита-трубка вокруг Земли, векторы v и a_цс." },
+  { id: 6, top: true, score: "7/7", model: "Sonnet 5.6", title: "«Выстрел в космосе: от чего оттолкнуться, если нет воздуха?»", hook: "Космонавт жмёт на спуск — вспышка, и его самого уносит спиной в темноту.", twist: "«Отдаче всё равно на воздух — ракета тоже пинает свой газ, а не небо».", phys: "Закон сохранения импульса 0 = m₁v₁ + m₂v₂, p = mv.", shot: "Космонавт на фоне Земли, конус газов, два противоположных вектора p." },
+  { id: 4, top: false, score: "6/7", model: "Sonnet 5.6", title: "«Марш в ногу убил мост — и это не легенда»", hook: "Колонна чеканит шаг, железная ферма начинает раскачиваться как желе.", twist: "«Мост не слабый — он просто слишком хорошо поймал твой ритм».", phys: "T = 2π√(m/k), резонанс при ν_вын = ν₀.", shot: "Ферменный мост, бегущая волна деформации, растущие векторы амплитуды." },
+  { id: 5, top: false, score: "7/7", model: "Sonnet 5.6", title: "«Тебя раздавит на дне Марианской впадины?»", hook: "Камера падает сквозь океан, счётчик атмосфер бешено щёлкает до 1 100.", twist: "«Вода не злая — столб 11 км весит как дом на каждом квадратном метре».", phys: "p = p₀ + ρgh (~+1 атм каждые 10 м).", shot: "Разрез океана до 11 км, сжимающийся стаканчик и куб пенопласта." },
+  { id: 7, top: false, score: "6/7", model: "Sonnet 5.6", title: "«Spider-Man и Minecraft врут: паутина в воздухе не держит»", hook: "Герой висит на паутине, камера едет вверх — нить крепится к пустоте.", twist: "«Физика требует вторую опору. А ещё в Minecraft g ≈ 32 м/с²».", phys: "3-й закон Ньютона F₁₂ = −F₂₁, равновесие ΣF = 0.", shot: "Небоскрёбы, натянутая нить в пустоту, векторы сил, тест падения блока." },
+  { id: 9, top: false, score: "7/7", model: "Sonnet 5.6", title: "«Звуковой удар — это не взрыв, это конус»", hook: "Истребитель пролетает беззвучно — через секунду лопается стекло.", twist: "«Он не ломает стену в небе, а обгоняет собственный звук и тащит конус Маха».", phys: "sin α = v_зв/v, число Маха M = v/v_зв.", shot: "Истребитель на сверхзвуке, 3D-конус волн, облако Прандтля–Глоерта." },
+  { id: 11, top: false, score: "6/7", model: "Sonnet 5.6", title: "«Торнадо срывает крышу не ударом, а тишиной»", hook: "Ветер летит мимо дома — и крышу резко всасывает вверх, как пылесосом.", twist: "«Где воздух быстрее, там давление ниже — воздух из комнаты сам выбивает потолок».", phys: "Уравнение Бернулли p + ρv²/2 = const.", shot: "Спиральные частицы потока вокруг дома, 3D-стрелки давления изнутри вверх." },
+  { id: 12, top: false, score: "6/7", model: "Sonnet 5.6", title: "«Экстренное торможение: почему всё летит вперёд»", hook: "POV из салона авто/поезда, кружка с чаем и пассажир летят к лобовому.", twist: "«Инерция не хочет уронить — она бережёт твою скорость, пока тормоза её крадут».", phys: "F = ma, a = v²/(2s), Ft = mΔv; линейный график v(t).", shot: "Разрез вагона, дымящиеся колодки, векторы скорости и инерции в slow-mo." },
+  { id: 13, top: false, score: "6/7", model: "Sonnet 5.6", title: "«Свинцовый бункер не спасёт, если стоишь вплотную»", hook: "Счётчик Гейгера срывается в треск, захлопывается свинцовая дверь.", twist: "«Радиация отлично понимает толщину свинца и закон 1/r²».", phys: "A = A₀·2^(−t/T½), интенсивность I ~ 1/r².", shot: "Свинцовый куб в разрезе, светящееся ядро, поток частиц через слои." },
+  { id: 14, top: false, score: "7/7", model: "Sonnet 5.6", title: "«Молния в бассейн — правда ли конец всем?»", hook: "Вспышка бьёт в воду, камера резко ныряет под поверхность.", twist: "«Ток идёт у поверхности и к земле, но в паре метров от удара прилетит и тебе».", phys: "I = U/R, R = ρl/S, падение потенциала по радиусу.", shot: "Бассейн в разрезе, ветвящиеся разряды, эквипотенциальные кольца и пловец." },
+  { id: 15, top: false, score: "7/7", model: "Sonnet 5.6", title: "«Граната в невесомости: в CS2 так не прокатит»", hook: "Космонавт резко швыряет гранату вперёд — и сам с закруткой улетает назад.", twist: "«В CS ты как бетонный. В невесомости улетаете оба, а центр масс стоит».", phys: "Закон сохранения импульса m₁v₁ = m₂v₂, центр масс.", shot: "Кабина МКС, герой крутится вокруг центра масс, векторы в обе стороны." },
+  { id: 8, top: false, reserve: true, score: "5/7", model: "Sonnet 5.6", title: "«Микроволновка греет пятнами — и это не брак»", hook: "Маршмеллоу плавятся в двух точках, а между ними — ледяная полоса.", twist: "«Внутри стоит волна: пучности жарят, узлы молчат — поэтому тарелку и крутят».", phys: "L = nλ/2, λ = c/ν (2,45 ГГц, λ ≈ 12,2 см).", shot: "X-Ray разрез СВЧ-камеры, светящиеся пучности и узлы на тарелке." }
+];
+
+const list = document.getElementById("ideas-list");
+const selected = new Set();
+const copyBar = document.getElementById("copy-bar");
+const copyBtn = document.getElementById("copy-btn");
+const clearBtn = document.getElementById("clear-btn");
+const toast = document.getElementById("toast");
+
+function renderIdeas() {
+  list.innerHTML = "";
+  IDEAS.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "idea-card" + (selected.has(item.id) ? " selected" : "");
+    const badge = item.top ? `<span class="tag top">★ ТОП-5</span>` : (item.reserve ? `<span class="tag reserve">Резерв</span>` : "");
+    card.innerHTML = `
+      <label class="idea-head">
+        <input type="checkbox" value="${item.id}" ${selected.has(item.id) ? "checked" : ""}>
+        <span class="idea-title">#${item.id} · ${item.title}</span>
+      </label>
+      <div class="tags">
+        ${badge}
+        <span class="tag">Фильтр ${item.score}</span>
+        <span class="tag">${item.model}</span>
+      </div>
+      <div class="idea-meta">
+        <p><span class="lbl">Хук:</span> ${item.hook}</p>
+        <p><span class="lbl">Поворот:</span> ${item.twist}</p>
+        <p><span class="lbl">Физика:</span> ${item.phys}</p>
+        <p><span class="lbl">3D Astra:</span> ${item.shot}</p>
+      </div>
+    `;
+    const cb = card.querySelector("input");
+    cb.addEventListener("change", () => {
+      if (cb.checked) selected.add(item.id); else selected.delete(item.id);
+      card.classList.toggle("selected", cb.checked);
+      updateBar();
+    });
+    list.appendChild(card);
+  });
+}
+
+function updateBar() {
+  const isIdeas = document.getElementById("panel-ideas").classList.contains("active");
+  if (selected.size > 0 && isIdeas) {
+    copyBar.classList.add("show");
+    const ids = Array.from(selected).sort((a,b) => a-b).map(x => "#" + x).join(", ");
+    copyBtn.textContent = `Скопировать (${ids})`;
+  } else {
+    copyBar.classList.remove("show");
+  }
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    updateBar();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+
+copyBtn.addEventListener("click", async () => {
+  const ids = Array.from(selected).sort((a,b) => a-b).map(x => "#" + x).join(", ");
+  const text = `Берём в работу идеи: ${ids}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Скопировано: " + ids);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    showToast("Скопировано: " + ids);
+  }
+});
+
+clearBtn.addEventListener("click", () => {
+  selected.clear();
+  renderIdeas();
+  updateBar();
+});
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1800);
+}
+
+renderIdeas();
+</script>
+</body>
+</html>
