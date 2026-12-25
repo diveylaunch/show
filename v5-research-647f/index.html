@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Разбор V5 · @goldchecks + Миллионники + План</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface-2: #1a2130;
+    --border: rgba(255,255,255,0.09);
+    --text: #f3f6fc;
+    --muted: #98a6bd;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --ok: #34d399;
+    --bad: #f87171;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.46;
+    padding-bottom: 36px;
+  }
+  header { padding: 16px 16px 10px; max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 19px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  .sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  nav.tabs {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11,14,20,0.94); backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 10px 12px;
+  }
+  .tabs-inner { max-width: 560px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs-inner::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); font-size: 13px; font-weight: 600;
+    padding: 8px 13px; border-radius: 999px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #06131f; }
+  main { max-width: 560px; margin: 0 auto; padding: 14px 14px 20px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
+  }
+  .card h2 { font-size: 15.5px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .card h3 { font-size: 14px; margin: 12px 0 6px; color: var(--accent); }
+  .cap { font-size: 12.8px; color: var(--muted); margin: 0; }
+  ul.clean, ol.clean { margin: 0; padding-left: 18px; font-size: 13.5px; color: #dbe4f3; }
+  ul.clean li, ol.clean li { margin-bottom: 7px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .img-box img { display: block; width: 100%; height: auto; border-radius: 10px; margin-top: 8px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+  .b-ok { background: rgba(52,211,153,0.16); color: var(--ok); }
+  .b-bad { background: rgba(248,113,113,0.16); color: #fca5a5; }
+  .b-gold { background: rgba(251,191,36,0.18); color: var(--gold); }
+  .opt {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+  }
+  .opt.fav { border-color: var(--ok); }
+  .opt-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .opt p { margin: 0; font-size: 13px; color: #d3dced; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .kv:last-child { border-bottom: none; }
+  .old { color: var(--bad); }
+  .new { color: var(--ok); font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Почему V4 слабый и как сделать V5</h1>
+  <p class="sub">Разбор 5 новых видео @goldchecks, топ-3 миллионников про самолёт и совет Claude Opus.</p>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab active" data-tab="plan">🚀 План V5</button>
+    <button class="tab" data-tab="gc">🧠 @goldchecks (новое)</button>
+    <button class="tab" data-tab="refs">✈️ Миллионники</button>
+    <button class="tab" data-tab="opus">🤖 Совет Клода</button>
+  </div>
+</nav>
+
+<main>
+  <section class="panel active" id="panel-plan">
+    <div class="card">
+      <span class="badge b-bad">Честная диагностика</span>
+      <h2>Где мы задушили Astra в V4 (почему хуже Лифта V3)</h2>
+      <div class="kv"><span>aircraft.py (самолёт)</span><span class="old">2.7 КБ / 54 строки</span></div>
+      <div class="kv"><span>rooms.py (салон)</span><span class="old">1.3 КБ / 30 строк коробок</span></div>
+      <div class="kv"><span>composite.py (тексты)</span><span class="old">4.8 КБ (ушёл Arial Black)</span></div>
+      <div class="kv"><span>Лифт V3 (для сравнения)</span><span class="new">16 + 12 + 9.3 КБ</span></div>
+      <div class="kv"><span>Зрение Astra в V4</span><span class="old">слепо (без цветных кадров)</span></div>
+    </div>
+
+    <div class="card img-box">
+      <h2>Слева — Лифт V3, справа — Самолёт V4</h2>
+      <p class="cap">Видно, как ушли карточки Arial Black с тенью, плотная геометрия и сочный объём.</p>
+      <img src="cmp_lift_vs_v4.jpg" alt="Сравнение Лифт V3 и Самолёт V4">
+    </div>
+
+    <div class="card">
+      <h2>Варианты запуска V5 (выбирай!)</h2>
+      <div class="opt fav">
+        <span class="badge b-ok">★ Фаворит</span>
+        <div class="opt-title">Вариант А — Полный V5 Asset-First</div>
+        <p>Скачиваю реальные бесплатные 3D-модели лайнера и салона + PBR Poly Haven → возвращаю библиотеку типографики и рыжего Лёву из Лифта V3 → даю Astra полную свободу (`--effort high`), а я смотрю цветные кадры глазами. До полного рендера присылаю тебе 6–8 стоп-кадров на телефон.</p>
+      </div>
+      <div class="opt">
+        <div class="opt-title">Вариант Б — Быстрый докрут V4</div>
+        <p>Меняем только типографику (как в Лифте V3), рыжего Лёву, складки пледа и свет/облака поверх текущей сцены. Быстрее, но потолок геометрии самолёта и салона ~6.5/10.</p>
+      </div>
+      <div class="opt">
+        <div class="opt-title">Вариант В — Сначала 3 эталонных кадра</div>
+        <p>За 10–15 мин собираем только 3 стоп-кадра (лайнер в грозе, X-Ray Фарадея, Лёва в реальном 3D-салоне). Утверждаешь с телефона за 30 сек → гоним весь ролик.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-gc">
+    <div class="card">
+      <h2>5 последних видео @goldchecks (ноябрь–декабрь 2026)</h2>
+      <table>
+        <thead><tr><th>Дата</th><th>Просмотры</th><th>Главный секрет</th></tr></thead>
+        <tbody>
+          <tr><td><b>23.12</b></td><td>2.7K</td><td>Исторические шортсы (Thelva 3.5M): 1-й кадр = самый страшный момент + сверка фактов</td></tr>
+          <tr><td><b>19.12</b></td><td>9.0K</td><td>Морские хищники (10M): 5 сек проба рядом с оригиналом + 5 кругов правок поверх движка</td></tr>
+          <tr><td><b>12.12</b></td><td>34K</td><td>Netflix-документалки (Fern 13.7M): сетка координат — ничего не ставить «на глаз»</td></tr>
+          <tr><td><b>20.11</b></td><td>18.6K</td><td>Roblox 3D в Blender: качать реальные ассеты, не лепить из кубиков</td></tr>
+          <tr><td><b>13.11</b></td><td>28.3K</td><td>Zack D. Films 3D в Blender (255M): код упёрся в 5.5/10 → скачали модель + критик до 8.5/10</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>5 новых законов (чего НЕ было в старом гайде)</h2>
+      <ol class="clean">
+        <li><b>Если вещь существует — её НЕ рисуют кодом, а скачивают!</b> Самолёт, кресла и салон только из готовых `.glb`/`.blend` моделей.</li>
+        <li><b>Отдельный критик с оценкой из 10:</b> полный рендер запрещён, пока независимый проверяющий не поставил <b>≥ 8.5/10</b>.</li>
+        <li><b>[Референс | Наш], а не «сделай красиво»:</b> правки только на черновиках и стоп-кадрах за пару минут.</li>
+        <li><b>Оптика реальной камеры:</b> DOF/боке, зерно плёнки, виньетка, контровой свет и bloom убирают «пластик».</li>
+        <li><b>Ничего не ставить на глаз:</b> стрелки, круги и подписи строго по проекции/сетке.</li>
+      </ol>
+    </div>
+
+    <div class="card img-box">
+      <h2>Кадры: Blender + готовые ассеты (20.11.2026)</h2>
+      <img src="gc_blender_assets.jpg" alt="goldchecks blender assets" loading="lazy">
+    </div>
+    <div class="card img-box">
+      <h2>Кадры: самое новое видео (23.12.2026)</h2>
+      <img src="gc_dec23_hist.jpg" alt="goldchecks dec 23" loading="lazy">
+    </div>
+  </section>
+
+  <section class="panel" id="panel-refs">
+    <div class="card img-box">
+      <span class="badge b-gold">1 843 995 просмотров</span>
+      <h2>Smithsonian Channel — молния в самолёт</h2>
+      <p class="cap">Берём: реальный силуэт лайнера против огромных туч, контровой свет, макро-разрез композитных сот и тёмный фон для искр.</p>
+      <img src="ref_smithsonian.jpg" alt="Smithsonian lightning plane" loading="lazy">
+    </div>
+    <div class="card img-box">
+      <span class="badge b-gold">855 862 просмотра</span>
+      <h2>BRIGHT SIDE — индиго, кабина и Фарадей</h2>
+      <p class="cap">Берём: яркий rim-свет на самолёте, глубокая кабина пилотов со светящимися приборами, круговая схема зарядов.</p>
+      <img src="ref_brightside.jpg" alt="Bright Side lightning plane" loading="lazy">
+    </div>
+    <div class="card img-box">
+      <span class="badge b-gold">324 096 просмотров</span>
+      <h2>Физика от Побединского (РФ топ)</h2>
+      <p class="cap">Берём: макро-обшивка с заклёпками, перспектива рёбер/шпангоутов внутри фюзеляжа, контрастная дуга молнии с таймингом.</p>
+      <img src="ref_pobedinskiy.jpg" alt="Побединский молния самолёт" loading="lazy">
+    </div>
+  </section>
+
+  <section class="panel" id="panel-opus">
+    <div class="card">
+      <span class="badge b-ok">Архитектура от Claude Opus 5.6</span>
+      <h2>3 главных шага, которые сразу поднимут качество</h2>
+      <ol class="clean">
+        <li><b>Asset-First (запрет примитивов для героя):</b> положить в `assets/` реальный пропорциональный лайнер (`80–120k` трис, 2K текстуры), блок кресел/окно/полка, кабину и PBR-карты (`metal_plate`, `aluminium_brushed`, `carbon_fiber`, `honeycomb`, HDRI грозы). Обязательны Bump/Normal и Roughness.</li>
+        <li><b>«Глаза и ворота» (критик ≥ 8.5/10):</b> 5-секундная проба `960×540` → лист `[Референс | Наш | Наш+грейд]` → независимый визуальный критик оценивает 6 осей (силуэт, материалы, свет, оптика, композиция, типографика) и называет 3 худшие проблемы. Максимум 3 круга до полного рендера!</li>
+        <li><b>Единая библиотека `lib/` (вернуть шарм Лифта V3):</b>
+          <ul class="clean" style="margin-top:6px;">
+            <li><b>lib/typo.py</b> — Arial Black, тёмные скруглённые карточки (radius 28 px), мягкая тень, один акцент на ролик.</li>
+            <li><b>lib/lens.py</b> — виньетка −18%, зерно, хроматическая аберрация 0.4 px, bloom, блики.</li>
+            <li><b>lib/lyova.py</b> — единый рыжий Лёва (`#C4552A`), объёмный плед со складками через multiply-тень.</li>
+            <li><b>lib/grade.py</b> — высокий контраст, мягкий синий lift теней.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>2 поправки физики (проверено)</h2>
+      <ul class="clean">
+        <li>В схеме клетки Фарадея (S03): заряды <b>`+ / −` перераспределяются только СНАРУЖИ</b>, внутри строго <b>`E = 0`</b> (поправили формулировку).</li>
+        <li>Частота кадров — <b>30 fps</b> под готовый голос, а на S02 подпись <b>`30 000 А`</b> (не число просмотров).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
