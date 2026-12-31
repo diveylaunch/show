@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>6 идей @arzyutovphys + Учебник 2D-мультиков</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b32;--line:#25345a;--txt:#f2f5fc;--muted:#9fb0d4;--cyan:#67e8ff;--lime:#50ffbd;--amber:#ffce54;--rose:#ff7c7c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+  h1{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+  .tab.active{background:#1b315d;border-color:var(--cyan);color:var(--txt)}
+  main{max-width:740px;margin:0 auto;padding:14px 14px 52px}
+  .pane{display:none}.pane.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+  .card.lead{border-color:rgba(255,206,84,.55);background:#171d31}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+  .b{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;background:#0f1930;border:1px solid var(--line);color:var(--cyan)}
+  .b.ok{color:var(--lime);border-color:rgba(80,255,189,.35)}
+  .b.lead{color:var(--amber);border-color:rgba(255,206,84,.45)}
+  .b.warn{color:var(--rose);border-color:rgba(255,124,124,.45)}
+  h2{margin:0 0 6px;font-size:16px;font-weight:800}
+  h3{margin:12px 0 6px;font-size:14px;color:var(--cyan)}
+  p{margin:6px 0}
+  .muted{color:var(--muted);font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:11px}
+  ul{margin:6px 0;padding-left:18px}
+  li{margin:5px 0}
+  code{background:#0e172c;border:1px solid #223052;padding:1px 5px;border-radius:6px;font-size:12px;color:#bdeeff}
+</style>
+</head>
+<body>
+<header>
+  <h1>6 идей @arzyutovphys (4+2) · Мультики 2026</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-t="ideas">🔥 6 идей (4+2)</button>
+    <button class="tab" data-t="horse">🐴 Про лошадей + стили</button>
+    <button class="tab" data-t="guide">📚 Учебник + критик</button>
+  </div>
+</header>
+<main>
+  <section class="pane active" id="ideas">
+    <div class="card">
+      <p><b>Статус:</b> готово к согласованию до сценариев и рендера. <b>0 дублей</b> (6 разных тем ФИПИ), <b>0 старых тем</b> (лифт, танк, холодильник, молоко, самолёт, МКС не повторяются). Во всех 2 лидгенах — <b>прямой призыв + готовая круглая аватарка Арсения</b> (без его доснимания).</p>
+      <div class="badges">
+        <span class="b ok">4 охват + 2 лидген</span>
+        <span class="b ok">Сложность сборки: 3/10</span>
+        <span class="b warn">Проверить ЛС канала до 12.01!</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. «10 000 вольт в твоём свитере»</h2>
+      <div class="badges"><span class="b">Охват 1 · 08.01</span><span class="b ok">8.5/10</span><span class="b">W = CU²/2</span></div>
+      <p><b>Хук:</b> Лёва застрял в свитере, искра от пальца к ручке. «В свитере 10 000 вольт. В розетке 230».</p>
+      <p><b>Поворот + гэг:</b> 10 кВ на 100 пФ дают всего <b>~5 мДж</b> — скрепка 1 г еле подпрыгивает на 0,5 м («вся мощь свитера»). А розетка держит напряжение постоянно (230 В RMS / 325 В пик): при сухой коже 100 кОм это ~0,5 Вт, но влажные руки (~1 кОм, 0,23 А) уже смертельно опасны.</p>
+      <p class="muted"><b>Призыв:</b> «Почему зимой бьёт чаще, чем летом, разобрал в Telegram» (@arzyutovphys). · <b>Донор:</b> S05–S07, S02.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. «Отойди от зеркала. Ног всё равно не будет»</h2>
+      <div class="badges"><span class="b">Охват 2 ★ · 10.01</span><span class="b ok">9.0/10</span><span class="b">α = β · h = H/2</span></div>
+      <p><b>Хук:</b> Лёва в новых кроссовках, в зеркале обрезана середина голени (40 см). «Отойди — ног всё равно не будет».</p>
+      <p><b>Поворот + гэг:</b> Отходит к дальней стене — та же середина голени. Приносит табуретку 25 см (1,5 с тишины) — кроссовки есть, пропала голова! «Ноги есть. Теперь нет Лёвы».</p>
+      <p class="muted"><b>Призыв:</b> «Проверь у своего зеркала — пиши в комменты, сколько см» (@arzyutovphys, схема в закрепе). · <b>Донор:</b> S09, S02.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. «Снеговику надели пуховик. Спас или убил?»</h2>
+      <div class="badges"><span class="b">Охват 3 · 14.01</span><span class="b ok">8.5/10</span><span class="b">Q = λm</span></div>
+      <p><b>Хук:</b> Оттепель +4 °C, Лёва застёгивает пуховик на снеговике. Рядом голый снеговик.</p>
+      <p><b>Поворот + гэг:</b> Таймлапс «+6 часов»: голый стал лужей с морковкой, а в пуховике стоит и подтягивает молнию! Пуховик не греет — он не пускает уличное тепло к снегу (нужно ~10 МДж на 30 кг). Лёва дрожит в свитере.</p>
+      <p class="muted"><b>Призыв:</b> «А если под пуховик залезет сам Лёва? Разбор в Telegram» (@arzyutovphys). · <b>Донор:</b> S08, S01.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. «Отсюда не попьёт даже супергерой»</h2>
+      <div class="badges"><span class="b">Охват 4 ★ · 20.01</span><span class="b ok">9.0/10</span><span class="b">p = ρgh</span></div>
+      <p><b>Хук:</b> Лёва на балконе 5-го этажа за перилами, трубочка 13 м вниз к 3-литровой банке компота.</p>
+      <p><b>Поворот + гэг:</b> Супергерой тянет — столб встал на ~10 м (1,5 с тишины, надпись «воздуха уже нет»). Толкает вверх атмосфера, и её хватает на ~10 м. Внизу дворник молча отцепляет трубочку и выпивает банку: «А так можно было?»</p>
+      <p class="muted"><b>Призыв:</b> «Но деревья поднимают воду на 100 м. Как? Ответ в Telegram» (@arzyutovphys). · <b>Донор:</b> S09, S05–S07, S01.</p>
+    </div>
+
+    <div class="card lead">
+      <h2>5. «Начну с февраля»</h2>
+      <div class="badges"><span class="b lead">Лидген 1 · 12.01</span><span class="b ok">8.5/10</span><span class="b">v_ср = S / t</span></div>
+      <p><b>Хук:</b> Лёва в автобусе на отметке 30 / 60 км, табло «ЦЕЛЬ: СР. 60 КМ/Ч», таймер 60:00 → 00:00. «Тут не спасёт даже разгон до ста».</p>
+      <p><b>Поворот + гэг:</b> Лёва думает (30+90)/2 = 60. Но час уже сгорел на первую половину! Секундомер тихо отваливается от стены. На 30-й секунде полоса пути превращается в календарь (январь → май): в январе догнать ещё спокойно, с февраля каждая неделя тяжелее.</p>
+      <p class="muted"><b>Прямой призыв:</b> «Нужен репетитор по физике — пиши мне в Telegram» + <b>@arzyutovphys и круглая аватарка Арсения</b>. · <b>Донор:</b> S11, S08, S02.</p>
+    </div>
+
+    <div class="card lead">
+      <h2>6. «Чай за девять часов»</h2>
+      <div class="badges"><span class="b lead">Лидген 2 · 17.01</span><span class="b ok">8.5/10</span><span class="b">Q = cmΔt · СИ</span></div>
+      <p><b>Хук:</b> Лёва в пледе у электрочайника, таймер «9:20:00». «Чашка чая. Греть девять часов двадцать минут».</p>
+      <p><b>Поворот + гэг:</b> На пробнике знал формулу, но подставил 200 г вместо 0,2 кг — вышло 33 600 с вместо 33,6 с (≈ полминуты)! В кадре бланк и красная печать <b>«0 БАЛЛОВ»</b>. Свою ошибку лучше ловить на пробнике, а не в мае. Чайник щёлкает через 30 с — Лёва прячет плед.</p>
+      <p class="muted"><b>Прямой призыв:</b> «Нужен репетитор по физике — пиши мне в Telegram» + <b>@arzyutovphys и круглая аватарка Арсения</b>. · <b>Донор:</b> S09, S10, S12.</p>
+    </div>
+
+    <div class="card">
+      <h3>3 метрики победы (через 72 ч после выхода)</h3>
+      <ul>
+        <li><b>Досмотр и удержание после 3 с</b> (против медианы пачки из 6)</li>
+        <li><b>Охватные:</b> пересылки на 1 000 просмотров (ориентир ≥ 3)</li>
+        <li><b>Лидгены:</b> целевые сообщения в ЛС на 1 000 просмотров (ориентир ≥ 1; вопрос «после какого ролика написал?»)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pane" id="horse">
+    <div class="card">
+      <h2>Почему у нас не вышло «про лошадей» (Ricks Clips)?</h2>
+      <p class="muted">Сравнили наш пилот МКС от 23.12 с замерами эталона «Умный Ганс».</p>
+      <table>
+        <thead><tr><th>Параметр</th><th>Умный Ганс (Ricks Clips)</th><th>Наш пилот 23.12</th></tr></thead>
+        <tbody>
+          <tr><td>Камера</td><td>Перспектива 35–50 мм</td><td>Плоская ORTHO</td></tr>
+          <tr><td>Планы / склейки</td><td>11–28 планов (92% плавно)</td><td><b>0 склеек (34,7 с одним кадром)</b></td></tr>
+          <tr><td>Палитра</td><td>Своя на сцену (тёплая vs синяя)</td><td>Одна синяя гамма</td></tr>
+          <tr><td>Эмоции героя</td><td>8–10 лиц (faces_grid)</td><td>4 статичные позы</td></tr>
+          <tr><td>Свет на 2D-герое</td><td>3D-свет + тень под ногами</td><td>65% самосвечения («наклейка»)</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px"><b>Рецепт:</b> перспектива 35 мм + тёплое солнце и синие тени + AO + Line Art + невидимый shadow-прокси под 2D-героем + 10 лиц Лёвы + смена плана каждые 2,5–3,5 с.</p>
+    </div>
+
+    <div class="card">
+      <h2>Выбери 1 простой стиль на все 6 роликов</h2>
+      <table>
+        <thead><tr><th>Стиль</th><th>Из чего собран</th><th>Скорость / Риск</th></tr></thead>
+        <tbody>
+          <tr><td><b>1 ★ Ricks Clips Lite</b></td><td>Тёплая 3D-диорама (Blender EEVEE, перспектива, AO, Line Art) + Лёва (10 лиц, тень) + CC0-реквизит</td><td>15–25 мин · риск 2/10</td></tr>
+          <tr><td><b>2. Nutshell 2D Vector</b></td><td>100% 2D (Remotion / HyperFrames HTML+SVG, 2-bone IK, squash & stretch)</td><td>8–12 мин · риск 1/10</td></tr>
+          <tr><td><b>3. Тетрадная доска</b></td><td>Светлая клетка + графики/схемы (Motion Canvas / Manim) + Лёва сбоку</td><td>10–15 мин · риск 1/10</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:8px">Фаворит: сначала 1 шаблон <b>Стиль 1</b> с 5-секундной пробой рядом с «Умным Гансом» (≥ 8/10) — либо лидгены в Стиле 3 для читаемости формул.</p>
+    </div>
+  </section>
+
+  <section class="pane" id="guide">
+    <div class="card">
+      <h2>Инструменты 2026 (0 ₽ для малого канала)</h2>
+      <ul>
+        <li><b>Remotion</b> — React + пружинная физика + готовые агент-скиллы (бесплатно для частников и малых команд; компаниям нужна лицензия).</li>
+        <li><b>HyperFrames (HeyGen, Apache 2.0)</b> — HTML/CSS/GSAP прямо в MP4.</li>
+        <li><b>Motion Canvas (MIT)</b> — лучший живой таймлайн для озвученных объяснялок.</li>
+        <li><b>Manim CE (MIT)</b> — идеальные формулы и графики физики (Python).</li>
+        <li><b>Blender 3.6 EEVEE + CC0-банки</b> (<code>Kenney</code>, <code>Quaternius</code>, <code>Poly Haven</code>) — готовый свет и тени без лепки сложных машин.</li>
+        <li><b>12 принципов анимации + 2-bone IK</b> — squash & stretch, anticipation и целые суставы важнее полигонов.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Что поймал слепой критик Red Team</h2>
+      <ul>
+        <li>Убрал критический дубль: «Полпути» и «Начну с февраля» обе были про среднюю скорость — Охват 4 заменён на трубочку 13 м (<code>p = ρgh</code>).</li>
+        <li>Исправил физику свитера (сухая кожа 100 кОм vs опасные влажные руки), формулировку зеркала («середина голени»), оговорку снеговика и время («+6 ч»).</li>
+        <li>Сократил паузу 1,5 с с 5/6 до 2 роликов, добавил кадр бланка «0 БАЛЛОВ» в Лидген 2.</li>
+        <li><b>Блокер перед запуском:</b> открыть ЛС в канале или кнопку на личку Арсения + соблюсти 152-ФЗ РФ (не собирать контакты в комментариях).</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
