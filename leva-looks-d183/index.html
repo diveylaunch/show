@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Лёва V2 (Вариант B) — 10 образов по приоритету</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b32;--line:#25345a;--txt:#f2f5fc;--muted:#9fb0d4;--cyan:#67e8ff;--lime:#50ffbd;--amber:#ffce54}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+  h1{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+  .tab.active{background:#1b315d;border-color:var(--cyan);color:var(--txt)}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 52px}
+  .pane{display:none}.pane.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  a.zoom{display:block}
+  img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+  h2{margin:0 0 6px;font-size:16px;font-weight:800}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:11px}
+  .muted{color:var(--muted);font-size:13px}
+  .b{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#0f1930;border:1px solid rgba(80,255,189,.35);color:var(--lime);margin:0 6px 8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Лёва V2 (Вариант B) · 10 образов по приоритету</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-t="top">🔥 Топ 1–5</button>
+    <button class="tab" data-t="more">✨ Образы 6–10</button>
+    <button class="tab" data-t="all">📋 Все 10 рядом</button>
+  </div>
+</header>
+<main>
+  <section class="pane active" id="top">
+    <div class="card">
+      <span class="b">Голова B — без изменений</span><span class="b">Нажми на фото для зума</span>
+      <a class="zoom" href="top5.jpg" target="_blank"><img src="top5.jpg" alt="Топ 5 образов"></a>
+      <p class="muted">Фаворит: <b>#1 Инженер-стритвир</b> — контрастная белая футболка с призмой отлично читается даже на маленьком экране телефона.</p>
+    </div>
+  </section>
+
+  <section class="pane" id="more">
+    <div class="card">
+      <span class="b">Нажми на фото для зума</span>
+      <a class="zoom" href="looks6_10.jpg" target="_blank"><img src="looks6_10.jpg" alt="Образы 6-10"></a>
+    </div>
+  </section>
+
+  <section class="pane" id="all">
+    <div class="card">
+      <a class="zoom" href="all10.jpg" target="_blank"><img src="all10.jpg" alt="Все 10 образов"></a>
+    </div>
+    <div class="card">
+      <h2>Таблица приоритетов (#1 → #10)</h2>
+      <table>
+        <thead><tr><th>#</th><th>Образ</th><th>Фишка физики</th></tr></thead>
+        <tbody>
+          <tr><td><b>#1</b></td><td>Инженер-стритвир (бомбер + карго)</td><td>Минимал-призма на белой футболке</td></tr>
+          <tr><td><b>#2</b></td><td>Преппи + наушники (олива/графит)</td><td>Белая синусоида волны</td></tr>
+          <tr><td><b>#3</b></td><td>Физтех Varsity (navy + воротничок)</td><td>Нашивка призмы со спектром</td></tr>
+          <tr><td><b>#4</b></td><td>Умный с задней парты</td><td>Орбита + брелок-транспортир</td></tr>
+          <tr><td><b>#5</b></td><td>Минимал-техно Half-Zip + очки</td><td>Ручка и стальная линейка</td></tr>
+          <tr><td><b>#6</b></td><td>Жилет + худи-меланж</td><td>Волна + уголок калькулятора</td></tr>
+          <tr><td><b>#7</b></td><td>Лабораторный стритвир</td><td>Знак λ и волновой фронт</td></tr>
+          <tr><td><b>#8</b></td><td>Трек-зип минимал</td><td>Металлический пин призмы</td></tr>
+          <tr><td><b>#9</b></td><td>Кардиган-интеллект (бордо)</td><td>Контур атома на футболке</td></tr>
+          <tr><td><b>#10</b></td><td>Реглан-сетка + хронограф</td><td>Координатная сетка x/y</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
