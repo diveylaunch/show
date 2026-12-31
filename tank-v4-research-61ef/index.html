@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бочка V4 Drive + Разбор @goldchecks (47 дн.) + Консилиум</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b31;--ink:#fffdf5;--muted:#9fb0cf;--gold:#ffda6b;--mint:#6af5c3;--coral:#ff9869;--line:#263354}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:16px 14px 48px}
+  .wrap{max-width:780px;margin:0 auto}
+  h1{font-size:22px;margin:4px 0 6px}
+  h2{font-size:17px;margin:24px 0 10px;color:var(--gold)}
+  p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  video{width:100%;max-height:76vh;border-radius:12px;background:#000;display:block}
+  img{width:100%;height:auto;border-radius:12px;display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .ok{color:var(--mint);font-weight:600}
+  .warn{color:var(--coral);font-weight:600}
+  .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:#1e2b48;color:var(--gold);font-size:12px;font-weight:600;margin-right:6px;margin-bottom:6px}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <span class="tag">Бочка V4 Drive</span>
+    <span class="tag">35,8 с · −14,1 LUFS</span>
+    <span class="tag">Консилиум Opus 5.6</span>
+    <span class="tag">Разбор @goldchecks</span>
+  </div>
+  <h1>Воздух сминает стальную цистерну · V4</h1>
+  <p class="sub">Исправлены все 7 багов V3 (без шарика, честный манометр ≈ 3 кПа абс., давление со всех сторон, Лёва лицом к цистерне, финал «ЦИСТЕРНА» без таблички №26). Лицо Лёвы сохранено без переделки.</p>
+
+  <div class="card">
+    <video controls playsinline preload="metadata" poster="overview_v4.jpg">
+      <source src="tank_v4_mobile.mp4" type="video/mp4">
+    </video>
+    <p class="note">Мобильная копия 720×1280 (8,0 МБ). Мастера 1080×1920 (с музыкой и без для TikTok) скопированы в папку выкладки АРС.</p>
+  </div>
+
+  <h2>Замеры V3 vs V4 (одинаковый расчёт 10 fps)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Метрика</th><th>Tank V3</th><th>Tank V4 Drive</th></tr>
+      <tr><td>Длительность</td><td>57,5 с</td><td class="ok">35,8 с (×1,6 бодрее)</td></tr>
+      <tr><td>Смена планов / 10 с</td><td>2,26</td><td class="ok">10,06 (×4,5 динамичнее)</td></tr>
+      <tr><td>Среднее движение</td><td>8,23</td><td class="ok">11,20 (+36%)</td></tr>
+      <tr><td>Яркость / контраст</td><td>87,3 / 51,7</td><td class="ok">110,6 / 51,0</td></tr>
+      <tr><td>Провалы в чёрный</td><td>1,78%</td><td class="ok">0,45% (×4 чище)</td></tr>
+      <tr><td>Blackdetect / static</td><td>0 / 0%</td><td class="ok">0 / 1,4%</td></tr>
+      <tr><td>Звук (обе версии)</td><td>−16,2 dB mean</td><td class="ok">−14,1 LUFS / −1,2 dBFS</td></tr>
+      <tr><td>Кодек / цвет</td><td>1080×1920</td><td class="ok">BT.709 · yuv420p · faststart</td></tr>
+    </table>
+  </div>
+
+  <h2>Сравнение V3 и V4</h2>
+  <div class="card"><a href="compare_v3_v4.jpg"><img src="compare_v3_v4.jpg" alt="Сравнение V3 и V4"></a></div>
+
+  <h2>Крупные планы исправлений + обзор 4×4</h2>
+  <div class="card"><a href="bugfixes_v4.jpg"><img src="bugfixes_v4.jpg" alt="Крупные проверки"></a></div>
+  <div class="card"><a href="overview_v4.jpg"><img src="overview_v4.jpg" alt="Обзор 16 кадров V4"></a></div>
+
+  <h2>Вердикт Консилиума по 6 идеям (после разбора @goldchecks)</h2>
+  <div class="card">
+    <table>
+      <tr><th>Идея</th><th>Вердикт</th><th>Драйв-версия</th></tr>
+      <tr><td>1. Свитер 10 кВ</td><td class="warn">ПРОКАЧАТЬ</td><td>«Снял свитер на заправке» (5 мДж vs пары бензина)</td></tr>
+      <tr><td>2. Зеркало</td><td class="warn">ПРОКАЧАТЬ</td><td>«Отойди хоть на Луну» (1 м → 100 м → Луна, ужать до 25–30 с)</td></tr>
+      <tr><td>3. Снеговик</td><td class="warn">ПРОКАЧАТЬ</td><td>«Снеговик в бане 100 °C» (голый vs пуховик, гонка)</td></tr>
+      <tr><td>4. Трубочка 13 м</td><td class="ok">ОСТАВИТЬ</td><td>10 м стоп → перенос на Луну (атмосферы нет)</td></tr>
+      <tr><td>5. Начну с февраля</td><td class="warn">ПРОКАЧАТЬ</td><td>«Не успеет даже со скоростью света» (время уже кончилось)</td></tr>
+      <tr><td>6. Чай за 9 ч</td><td class="warn">ЗАМЕНИТЬ</td><td>«Одна единица убила марсианский зонд» (Mars Climate Orbiter 1999)</td></tr>
+    </table>
+  </div>
+
+  <h2>Эталоны из goldchecks/473 (6 демо-клипов)</h2>
+  <div class="card">
+    <a href="goldchecks_473.jpg"><img src="goldchecks_473.jpg" alt="6 примеров goldchecks/473"></a>
+    <p class="note">Важная оговорка слепого критика: это 12-с промо-нарезки, а не полные 52-с ролики. Наши Lift V3 (24,9 cuts/10s) и Vlog V7 (22,4) уже в том же диапазоне.</p>
+  </div>
+</div>
+</body>
+</html>
