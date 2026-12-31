@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новое лицо Лёвы V2 — согласование A / B / C</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b32;--line:#25345a;--txt:#f2f5fc;--muted:#9fb0d4;--cyan:#67e8ff;--lime:#50ffbd;--amber:#ffce54}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  header{position:sticky;top:0;z-index:20;background:rgba(11,16,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 14px 10px}
+  h1{margin:0 0 8px;font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .tab{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:10px;padding:8px 3px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2}
+  .tab.active{background:#1b315d;border-color:var(--cyan);color:var(--txt)}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 48px}
+  .pane{display:none}.pane.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  a.zoom{display:block}
+  img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
+  h2{margin:0 0 6px;font-size:16px;font-weight:800}
+  p{margin:6px 0}
+  .muted{color:var(--muted);font-size:13px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .b{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:#0f1930;border:1px solid var(--line);color:var(--cyan)}
+  .b.ok{color:var(--lime);border-color:rgba(80,255,189,.35)}
+  .b.warn{color:var(--amber);border-color:rgba(255,206,84,.4)}
+  ul{margin:6px 0;padding-left:18px}
+  li{margin:4px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Новое лицо Лёвы V2 · согласование A / B / C</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-t="cmp">🔀 A / B / C<br>(3 ракурса)</button>
+    <button class="tab" data-t="a">A · Живой<br>Лёва</button>
+    <button class="tab" data-t="b">B · Подросток<br>15–16 лет</button>
+    <button class="tab" data-t="c">C · Ricks<br>Clips Pro</button>
+  </div>
+</header>
+<main>
+  <section class="pane active" id="cmp">
+    <div class="card">
+      <div class="badges">
+        <span class="b ok">Сплющивание убрано</span>
+        <span class="b ok">Линия глаз ~49%</span>
+        <span class="b warn">Нажми на фото, чтобы открыть крупно</span>
+      </div>
+      <a class="zoom" href="turnaround.jpg" target="_blank"><img src="turnaround.jpg" alt="Сравнение вариантов A, B, C"></a>
+    </div>
+    <div class="card">
+      <h2>Чем отличаются 3 варианта</h2>
+      <ul>
+        <li><b>A · Живой Лёва (фаворит):</b> узнаваемый рыжий, объёмная чёлка, чистый профиль с лбом/затылком/шеей и самые выразительные эмоции.</li>
+        <li><b>B · Комикс-подросток (15–16 лет):</b> более взрослое вытянутое лицо, чёткая челюсть и нос — лучше всего попадает в возраст старшеклассника ЕГЭ.</li>
+        <li><b>C · Ricks Clips / Meet Arnold Pro:</b> максимально чистая и простая читаемость на маленьком экране телефона, мягкий стиль «Умного Ганса».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pane" id="a">
+    <div class="card">
+      <h2>Вариант A — Живой Лёва (10 эмоций + 3/4 + профиль)</h2>
+      <p class="muted">Отношение высота/ширина: 1,10–1,14 · линия глаз: 49,7%. Нажми, чтобы увеличить.</p>
+      <a class="zoom" href="emotions_a.jpg" target="_blank"><img src="emotions_a.jpg" alt="Эмоции Вариант A"></a>
+    </div>
+  </section>
+
+  <section class="pane" id="b">
+    <div class="card">
+      <h2>Вариант B — Комикс-подросток, 15–16 лет (10 эмоций + 3/4 + профиль)</h2>
+      <p class="muted">Отношение высота/ширина: 1,22–1,24 · линия глаз: 49,4%. Нажми, чтобы увеличить.</p>
+      <a class="zoom" href="emotions_b.jpg" target="_blank"><img src="emotions_b.jpg" alt="Эмоции Вариант B"></a>
+    </div>
+  </section>
+
+  <section class="pane" id="c">
+    <div class="card">
+      <h2>Вариант C — Ricks Clips / Meet Arnold Pro (10 эмоций + 3/4 + профиль)</h2>
+      <p class="muted">Отношение высота/ширина: 1,09–1,12 · линия глаз: 49,3%. Нажми, чтобы увеличить.</p>
+      <a class="zoom" href="emotions_c.jpg" target="_blank"><img src="emotions_c.jpg" alt="Эмоции Вариант C"></a>
+    </div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.tab').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById(b.dataset.t).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
